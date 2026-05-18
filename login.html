@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bashewam School Student Form - Login</title>
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #00d2ff;
+            --error: #ff4757;
+            --success: #2ed573;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Layered overlay: Dark gradient mask + user logo image asset */
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.85), rgba(42, 82, 152, 0.85)), 
+                        url('logo.jpeg') no-repeat center center/cover;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* 1. Subtle, slow background floating aesthetic circle graphics */
+        .bg-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .circle {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            border-radius: 50%;
+            backdrop-filter: blur(5px);
+            animation: floatAround 20s infinite linear alternate;
+        }
+        .circle-1 { width: 300px; height: 300px; top: -50px; left: -50px; animation-duration: 25s; }
+        .circle-2 { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-duration: 18s; }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            100% { transform: translateY(40px) rotate(15deg) scale(1.1); }
+        }
+
+        /* 2. Entrance Presentation Animation sequence */
+        @keyframes containerReveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95) rotateX(-10deg);
+                box-shadow: 0 0px 0px rgba(0, 0, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* Glassmorphism Interactive Main Container Frame */
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border: 1px solid var(--glass-border);
+            padding: 45px 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            z-index: 10;
+            animation: containerReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand-header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            margin: 0;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .brand-header p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            margin: 8px 0 0 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        /* Floating Input UI styling */
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            box-sizing: border-box;
+            color: #ffffff;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.25);
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Interactive visibility eye control container alignment */
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            user-select: none;
+            transition: color 0.2s;
+            font-weight: bold;
+        }
+
+        .toggle-password:hover {
+            color: var(--accent);
+        }
+
+        /* Premium button hover & click transformations */
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: #ffffff;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-submit:active {
+            transform: translateY(1px);
+        }
+
+        /* Error validation indicator box layout style updates */
+        .error-toast {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid rgba(231, 76, 60, 0.45);
+            color: #ff6b6b;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            backdrop-filter: blur(5px);
+            animation: shakeEffect 0.4s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating UI background elements -->
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <!-- Main Glassmorphism login structure card -->
+    <div class="login-container">
+        <div class="brand-header">
+            <h1>Bashewam School</h1>
+            <p>Student Form Portal</p>
+        </div>
+        
+        <form id="loginForm" onsubmit="validateCredentials(event)">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" id="username" class="form-input" required placeholder="Enter administration username" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" class="form-input" required placeholder="Enter portal security password">
+                    <span class="toggle-password" id="eyeToggle" onclick="togglePasswordVisibility()">SHOW</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit">Verify & Authorization Entry</button>
+            
+            <div id="errorBox" class="error-toast">Verification Failed: Invalid Username or Password!</div>
+        </form>
+    </div>
+
+    <script>
+        // CONFIGURABLE ENTRY VALUES - EDIT VALUES AS PREFERRED
+        const CONFIG_USER = "admin";
+        const CONFIG_PASS = "1234";
+
+        // Password visibility text conversion routine handler
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('password');
+            const eyeToggle = document.getElementById('eyeToggle');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeToggle.textContent = 'HIDE';
+            } else {
+                passwordField.type = 'password';
+                eyeToggle.textContent = 'SHOW';
+            }
+        }
+
+        // Processing validation execution checks
+        function validateCredentials(event) {
+            event.preventDefault();
+            
+            const userInput = document.getElementById('username').value.trim();
+            const passInput = document.getElementById('password').value;
+            const errorBox = document.getElementById('errorBox');
+
+            if (userInput === CONFIG_USER && passInput === CONFIG_PASS) {
+                errorBox.style.display = "none";
+                window.location.href = "sampll.html";
+            } else {
+                // If incorrect, prompt dynamic error shaking alert
+                errorBox.style.display = "block";
+                
+                // Triggers structural re-animation reset sequence
+                errorBox.style.animation = 'none';
+                errorBox.offsetHeight; 
+                errorBox.style.animation = null;
+                
+                document.getElementById('password').value = ""; 
+            }
+        }
+    </script>
+
+</body>
+</html>

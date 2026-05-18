@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --light: #ecf0f1;
+            --info: #2980b9;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        h2 { margin: 0; color: var(--primary); }
+        .btn-back {
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--secondary); }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea { resize: vertical; height: 120px; }
+        .btn-submit {
+            background-color: var(--info);
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <header>
+            <h2>Contact Support</h2>
+            <a href="sampll.html" class="btn-back">← Back</a>
+        </header>
+        
+        <form onsubmit="handleMessageSubmit(event)">
+            <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="senderEmail">Email Address</label>
+                <input type="email" id="senderEmail" required placeholder="username@example.com">
+            </div>
+            <div class="form-group">
+                <label for="msgSubject">Subject</label>
+                <input type="text" id="msgSubject" required placeholder="e.g., Score update correction request">
+            </div>
+            <div class="form-group">
+                <label for="msgBody">Message Content</label>
+                <textarea id="msgBody" required placeholder="Type your concerns here..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </div>
+
+    <script>
+        function handleMessageSubmit(e) {
+            e.preventDefault();
+            alert("Thank you! Your support message has been sent successfully.");
+            window.location.href = "sampll.html";
+        }
+    </script>
+</body>
+</html>
